@@ -1,0 +1,25 @@
+{
+  "id": "performance",
+  "name": "Desempenho",
+  "version": "1.0.0",
+  "description": "Acompanhe métricas do seu treinamento.",
+  "entryScreen": "dashboard",
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "Desempenho",
+      "file": "screens/dashboard.json"
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "file": "screens/volume.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "pluginId": "metrics",
+      "path": "plugins/metrics"
+    }
+  ]
+}
