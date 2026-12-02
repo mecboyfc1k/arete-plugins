@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculator Plugin</title>
+  </head>
+
+  <body>
+    <script>
+      function handlePluginRequest(event) {
+        const request =
+          JSON.parse(event.data);
+
+        let result;
+
+        if (
+          request.operation === "sum"
+        ) {
+          const a =
+            request.payload.a;
+
+          const b =
+            request.payload.b;
+
+          result = {
+            result:
+              a + b
+          };
+        }
+
+        if (
+          request.operation === "getUI"
+        ) {
+          result = {
+            type: "card",
+            props: {
+              title:
+                "Calculadora"
+            },
+            children: [
+              {
+                type: "text",
+                props: {
+                  text:
+                    "Calculadora pronta."
+                }
+              },
+              {
+                type: "button",
+                props: {
+                  title:
+                    "Calcular 10 + 20",
+                  action: {
+                    type:
+                      "plugin.request",
+                    payload: {
+                      pluginId:
+                        "calculator",
+                      operation:
+                        "sum",
+                      payload: {
+                        a: 10,
+                        b: 20
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          };
+        }
+
+        window.ReactNativeWebView.postMessage(
+          JSON.stringify({
+            id:
+              request.id,
+            result
+          })
+        );
+      }
+
+      window.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+
+      document.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+    </script>
+  </body>
+</html>
