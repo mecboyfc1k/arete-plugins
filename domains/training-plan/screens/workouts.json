@@ -1,0 +1,66 @@
+
+{
+  "type": "view",
+  "props": {},
+  "children": [
+    {
+      "type": "text",
+      "props": {
+        "text": "MEUS TREINOS"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "Selecione um treino para visualizar seus exercícios."
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Carregar treinos",
+        "action": {
+          "type": "plugin.request",
+          "resultKey": "workouts",
+          "payload": {
+            "pluginId": "training",
+            "operation": "getWorkouts"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "TREINOS DISPONÍVEIS"
+      }
+    },
+    {
+      "type": "card",
+      "repeat": {
+        "dataKey": "workouts",
+        "itemAlias": "workout"
+      },
+      "props": {
+        "title": "$item.name"
+      },
+      "children": [
+        {
+          "type": "button",
+          "props": {
+            "title": "Ver exercícios",
+            "action": {
+              "type": "navigation.navigate",
+              "payload": {
+                "screenId": "exercises",
+                "params": {
+                  "workoutId": "$item.id"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
