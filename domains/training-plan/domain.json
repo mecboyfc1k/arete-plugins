@@ -1,0 +1,30 @@
+
+{
+  "id": "training-plan",
+  "name": "Planilha de Treinos",
+  "version": "1.0.0",
+  "description": "Organize seus treinos e exercícios.",
+  "entryScreen": "workouts",
+  "screens": [
+    {
+      "id": "workouts",
+      "name": "Treinos",
+      "file": "screens/workouts.json"
+    },
+    {
+      "id": "exercises",
+      "name": "Exercícios",
+      "file": "screens/exercises.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "pluginId": "training",
+      "path": "plugins/training"
+    },
+    {
+      "pluginId": "metrics",
+      "path": "plugins/metrics"
+    }
+  ]
+}
