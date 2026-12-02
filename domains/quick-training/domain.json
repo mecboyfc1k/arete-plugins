@@ -1,0 +1,20 @@
+{
+  "id": "quick-training",
+  "name": "Treino Rápido",
+  "version": "1.0.0",
+  "description": "Consulte rapidamente seus treinos.",
+  "entryScreen": "home",
+  "screens": [
+    {
+      "id": "home",
+      "name": "Treino Rápido",
+      "file": "screens/home.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "pluginId": "training",
+      "path": "plugins/training"
+    }
+  ]
+}
