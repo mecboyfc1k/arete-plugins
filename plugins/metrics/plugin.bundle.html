@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Metrics Plugin</title>
+</head>
+<body>
+<script>
+  function handleRequest(event) {
+    let request;
+
+    try {
+      request = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+
+    let result;
+    let error;
+
+    switch (request.operation) {
+      case "getWorkoutVolume":
+        result = {
+          workoutId: request.payload?.workoutId,
+          volume: 3240,
+          unit: "kg"
+        };
+        break;
+
+      default:
+        error = "Operação não reconhecida.";
+    }
+
+    window.ReactNativeWebView.postMessage(
+      JSON.stringify({
+        id: request.id,
+        result,
+        error
+      })
+    );
+  }
+
+  window.addEventListener("message", handleRequest);
+  document.addEventListener("message", handleRequest);
+</script>
+</body>
+</html>

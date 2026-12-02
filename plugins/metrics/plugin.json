@@ -1,6 +1,6 @@
 {
-  "id": "notes",
-  "name": "Notes",
+  "id": "metrics",
+  "name": "Metrics",
   "version": "1.0.0",
   "bundle": "plugin.bundle.html"
 }

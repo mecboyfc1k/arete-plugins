@@ -1,181 +1,88 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>Training Plugin</title>
-  </head>
-
-  <body>
-    <script>
-      function handlePluginRequest(event) {
-        const request =
-          JSON.parse(event.data);
-
-        let result;
-
-        if (
-          request.operation === "getUI"
-        ) {
-          result = {
-            type: "view",
-            props: {},
-            children: [
-              {
-                type: "text",
-                props: {
-                  text:
-                    "TREINO DE HOJE"
-                }
-              },
-
-              {
-                type: "text",
-                props: {
-                  text:
-                    "Peito, ombros e tríceps"
-                }
-              },
-
-              {
-                type: "card",
-                props: {
-                  title:
-                    "Supino inclinado"
-                },
-                children: [
-                  {
-                    type: "text",
-                    props: {
-                      text:
-                        "4 séries × 8–12 repetições"
-                    }
-                  },
-
-                  {
-                    type: "button",
-                    props: {
-                      title:
-                        "Concluir exercício",
-                      action: {
-                        type:
-                          "plugin.request",
-                        payload: {
-                          pluginId:
-                            "training",
-                          operation:
-                            "completeExercise",
-                          payload: {
-                            exercise:
-                              "Supino inclinado"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-
-              {
-                type: "card",
-                props: {
-                  title:
-                    "Desenvolvimento"
-                },
-                children: [
-                  {
-                    type: "text",
-                    props: {
-                      text:
-                        "3 séries × 8–10 repetições"
-                    }
-                  },
-
-                  {
-                    type: "button",
-                    props: {
-                      title:
-                        "Concluir exercício",
-                      action: {
-                        type:
-                          "plugin.request",
-                        payload: {
-                          pluginId:
-                            "training",
-                          operation:
-                            "completeExercise",
-                          payload: {
-                            exercise:
-                              "Desenvolvimento"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-
-              {
-                type: "button",
-                props: {
-                  title:
-                    "Finalizar treino",
-                  action: {
-                    type:
-                      "plugin.request",
-                    payload: {
-                      pluginId:
-                        "training",
-                      operation:
-                        "finish",
-                      payload: {}
-                    }
-                  }
-                }
-              }
-            ]
-          };
+<head>
+  <meta charset="UTF-8" />
+  <title>Training Plugin</title>
+</head>
+<body>
+<script>
+  const workouts = [
+    {
+      id: "workout-a",
+      name: "Treino A - Peito e tríceps",
+      exercises: [
+        {
+          id: "bench",
+          name: "Supino inclinado",
+          sets: 4,
+          reps: "8–12"
+        },
+        {
+          id: "fly",
+          name: "Crucifixo",
+          sets: 3,
+          reps: "10–12"
         }
-
-        if (
-          request.operation ===
-          "completeExercise"
-        ) {
-          result = {
-            message:
-              "Exercício concluído!",
-            exercise:
-              request.payload.exercise
-          };
+      ]
+    },
+    {
+      id: "workout-b",
+      name: "Treino B - Costas e bíceps",
+      exercises: [
+        {
+          id: "row",
+          name: "Remada curvada",
+          sets: 4,
+          reps: "8–12"
+        },
+        {
+          id: "curl",
+          name: "Rosca direta",
+          sets: 3,
+          reps: "10–12"
         }
+      ]
+    }
+  ];
 
-        if (
-          request.operation ===
-          "finish"
-        ) {
-          result = {
-            message:
-              "Treino finalizado!"
-          };
-        }
+  function handleRequest(event) {
+    let request;
 
-        window.ReactNativeWebView.postMessage(
-          JSON.stringify({
-            id:
-              request.id,
-            result
-          })
-        );
-      }
+    try {
+      request = JSON.parse(event.data);
+    } catch {
+      return;
+    }
 
-      window.addEventListener(
-        "message",
-        handlePluginRequest
-      );
+    let result;
+    let error;
 
-      document.addEventListener(
-        "message",
-        handlePluginRequest
-      );
-    </script>
-  </body>
+    switch (request.operation) {
+      case "getWorkouts":
+        result = workouts;
+        break;
+
+      case "getExercises":
+        result = workouts.find(
+          workout => workout.id === request.payload?.workoutId
+        )?.exercises ?? [];
+        break;
+
+      default:
+        error = "Operação não reconhecida.";
+    }
+
+    window.ReactNativeWebView.postMessage(
+      JSON.stringify({
+        id: request.id,
+        result,
+        error
+      })
+    );
+  }
+
+  window.addEventListener("message", handleRequest);
+  document.addEventListener("message", handleRequest);
+</script>
+</body>
 </html>
