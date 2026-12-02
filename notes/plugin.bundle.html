@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notes Plugin</title>
+  </head>
+
+  <body>
+    <script>
+      function handlePluginRequest(event) {
+        const request =
+          JSON.parse(event.data);
+
+        let result;
+
+        if (
+          request.operation === "getUI"
+        ) {
+          result = {
+            type: "card",
+            props: {
+              title:
+                "Notas"
+            },
+            children: [
+              {
+                type: "text",
+                props: {
+                  text:
+                    "Seu espaço para anotações está disponível."
+                }
+              },
+              {
+                type: "button",
+                props: {
+                  title:
+                    "Criar anotação",
+                  action: {
+                    type:
+                      "plugin.request",
+                    payload: {
+                      pluginId:
+                        "notes",
+                      operation:
+                        "create",
+                      payload: {
+                        text:
+                          "Nova anotação"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          };
+        }
+
+        if (
+          request.operation === "create"
+        ) {
+          result = {
+            message:
+              "Anotação criada!",
+            text:
+              request.payload.text
+          };
+        }
+
+        window.ReactNativeWebView.postMessage(
+          JSON.stringify({
+            id:
+              request.id,
+            result
+          })
+        );
+      }
+
+      window.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+
+      document.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+    </script>
+  </body>
+</html>
