@@ -17,23 +17,108 @@
           request.operation === "getUI"
         ) {
           result = {
-            type: "card",
-            props: {
-              title: "Treino"
-            },
+            type: "view",
+            props: {},
             children: [
               {
                 type: "text",
                 props: {
                   text:
-                    "Seu treino está pronto para começar."
+                    "TREINO DE HOJE"
                 }
               },
+
+              {
+                type: "text",
+                props: {
+                  text:
+                    "Peito, ombros e tríceps"
+                }
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Supino inclinado"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "4 séries × 8–12 repetições"
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Concluir exercício",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "training",
+                          operation:
+                            "completeExercise",
+                          payload: {
+                            exercise:
+                              "Supino inclinado"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Desenvolvimento"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "3 séries × 8–10 repetições"
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Concluir exercício",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "training",
+                          operation:
+                            "completeExercise",
+                          payload: {
+                            exercise:
+                              "Desenvolvimento"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+
               {
                 type: "button",
                 props: {
                   title:
-                    "Começar treino",
+                    "Finalizar treino",
                   action: {
                     type:
                       "plugin.request",
@@ -41,7 +126,7 @@
                       pluginId:
                         "training",
                       operation:
-                        "start",
+                        "finish",
                       payload: {}
                     }
                   }
@@ -52,11 +137,24 @@
         }
 
         if (
-          request.operation === "start"
+          request.operation ===
+          "completeExercise"
         ) {
           result = {
             message:
-              "Treino iniciado!"
+              "Exercício concluído!",
+            exercise:
+              request.payload.exercise
+          };
+        }
+
+        if (
+          request.operation ===
+          "finish"
+        ) {
+          result = {
+            message:
+              "Treino finalizado!"
           };
         }
 
