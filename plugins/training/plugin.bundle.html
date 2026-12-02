@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <title>Training Plugin</title>
 </head>
+
 <body>
 
 <script>
@@ -46,45 +47,96 @@
     }
   ];
 
+  function sendResponse(
+    id,
+    result,
+    error = null
+  ) {
+    const response = {
+      id: id,
+      result: result,
+      error: error
+    };
+
+    console.log(
+      "Training enviando resposta:",
+      JSON.stringify(response)
+    );
+
+    window.ReactNativeWebView.postMessage(
+      JSON.stringify(response)
+    );
+  }
+
   function handleRequest(event) {
     let request;
 
     try {
-      request = JSON.parse(event.data);
-    } catch {
+      request =
+        typeof event.data === "string"
+          ? JSON.parse(event.data)
+          : event.data;
+    } catch (error) {
+      console.error(
+        "Erro ao interpretar requisição:",
+        error
+      );
+
       return;
     }
 
-    let result = null;
-    let error = null;
+    console.log(
+      "Training recebeu:",
+      JSON.stringify(request)
+    );
 
-    switch (request.operation) {
-      case "getWorkouts":
-        result = workouts;
-        break;
-
-      case "getExercises":
-        result =
-          workouts.find(
-            workout =>
-              workout.id ===
-              request.payload?.workoutId
-          )?.exercises ?? [];
-
-        break;
-
-      default:
-        error =
-          "Operação não reconhecida.";
+    if (!request || !request.id) {
+      return;
     }
 
-    window.ReactNativeWebView.postMessage(
-      JSON.stringify({
-        id: request.id,
-        result,
-        error
-      })
-    );
+    switch (request.operation) {
+
+      case "getWorkouts":
+
+        console.log(
+          "Training: retornando workouts:",
+          JSON.stringify(workouts)
+        );
+
+        sendResponse(
+          request.id,
+          workouts
+        );
+
+        break;
+
+      case "getExercises": {
+        const workout =
+          workouts.find(
+            item =>
+              item.id ===
+              request.payload?.workoutId
+          );
+
+        sendResponse(
+          request.id,
+          workout?.exercises ?? []
+        );
+
+        break;
+      }
+
+      default:
+
+        sendResponse(
+          request.id,
+          null,
+          "Operação não reconhecida: " +
+            request.operation
+        );
+
+        break;
+    }
   }
 
   window.addEventListener(
