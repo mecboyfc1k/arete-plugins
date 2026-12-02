@@ -1,0 +1,42 @@
+{
+  "type": "view",
+  "props": {},
+  "children": [
+    {
+      "type": "text",
+      "props": {
+        "text": "TREINO RÁPIDO"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "Treinos disponíveis"
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Carregar treinos",
+        "action": {
+          "type": "plugin.request",
+          "resultKey": "workouts",
+          "payload": {
+            "pluginId": "training",
+            "operation": "getWorkouts"
+          }
+        }
+      }
+    },
+    {
+      "type": "card",
+      "repeat": {
+        "dataKey": "workouts",
+        "itemAlias": "workout"
+      },
+      "props": {
+        "title": "$workout.name"
+      }
+    }
+  ]
+}
