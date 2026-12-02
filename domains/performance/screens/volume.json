@@ -1,0 +1,44 @@
+{
+  "type": "view",
+  "props": {},
+  "children": [
+    {
+      "type": "text",
+      "props": {
+        "text": "VOLUME DO TREINO"
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Consultar volume",
+        "action": {
+          "type": "plugin.request",
+          "resultKey": "volume",
+          "payload": {
+            "pluginId": "metrics",
+            "operation": "getWorkoutVolume",
+            "payload": {
+              "workoutId": "$params.workoutId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "Volume: $data.volume.volume $data.volume.unit"
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Voltar",
+        "action": {
+          "type": "navigation.back"
+        }
+      }
+    }
+  ]
+}
