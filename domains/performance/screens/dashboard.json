@@ -1,0 +1,33 @@
+{
+  "type": "view",
+  "props": {},
+  "children": [
+    {
+      "type": "text",
+      "props": {
+        "text": "DESEMPENHO"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "Consulte as métricas do seu treinamento."
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Ver volume do treino",
+        "action": {
+          "type": "navigation.navigate",
+          "payload": {
+            "screenId": "volume",
+            "params": {
+              "workoutId": "workout-a"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
