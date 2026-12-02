@@ -5,6 +5,7 @@
   <title>Training Plugin</title>
 </head>
 <body>
+
 <script>
   const workouts = [
     {
@@ -54,8 +55,8 @@
       return;
     }
 
-    let result;
-    let error;
+    let result = null;
+    let error = null;
 
     switch (request.operation) {
       case "getWorkouts":
@@ -63,13 +64,18 @@
         break;
 
       case "getExercises":
-        result = workouts.find(
-          workout => workout.id === request.payload?.workoutId
-        )?.exercises ?? [];
+        result =
+          workouts.find(
+            workout =>
+              workout.id ===
+              request.payload?.workoutId
+          )?.exercises ?? [];
+
         break;
 
       default:
-        error = "Operação não reconhecida.";
+        error =
+          "Operação não reconhecida.";
     }
 
     window.ReactNativeWebView.postMessage(
@@ -81,8 +87,16 @@
     );
   }
 
-  window.addEventListener("message", handleRequest);
-  document.addEventListener("message", handleRequest);
+  window.addEventListener(
+    "message",
+    handleRequest
+  );
+
+  document.addEventListener(
+    "message",
+    handleRequest
+  );
 </script>
+
 </body>
 </html>
