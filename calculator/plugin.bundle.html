@@ -14,59 +14,181 @@
         let result;
 
         if (
-          request.operation === "sum"
-        ) {
-          const a =
-            request.payload.a;
-
-          const b =
-            request.payload.b;
-
-          result = {
-            result:
-              a + b
-          };
-        }
-
-        if (
           request.operation === "getUI"
         ) {
           result = {
-            type: "card",
-            props: {
-              title:
-                "Calculadora"
-            },
+            type: "view",
+            props: {},
             children: [
               {
                 type: "text",
                 props: {
                   text:
-                    "Calculadora pronta."
+                    "CALCULADORA"
                 }
               },
+
               {
-                type: "button",
+                type: "text",
+                props: {
+                  text:
+                    "Escolha uma operação para executar."
+                }
+              },
+
+              {
+                type: "card",
                 props: {
                   title:
-                    "Calcular 10 + 20",
-                  action: {
-                    type:
-                      "plugin.request",
-                    payload: {
-                      pluginId:
-                        "calculator",
-                      operation:
-                        "sum",
-                      payload: {
-                        a: 10,
-                        b: 20
+                    "Adição"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "10 + 20"
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Calcular",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "calculator",
+                          operation:
+                            "sum",
+                          payload: {
+                            a: 10,
+                            b: 20
+                          }
+                        }
                       }
                     }
                   }
-                }
+                ]
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Multiplicação"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "8 × 5"
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Calcular",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "calculator",
+                          operation:
+                            "multiply",
+                          payload: {
+                            a: 8,
+                            b: 5
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Subtração"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "50 − 15"
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Calcular",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "calculator",
+                          operation:
+                            "subtract",
+                          payload: {
+                            a: 50,
+                            b: 15
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             ]
+          };
+        }
+
+        if (
+          request.operation === "sum"
+        ) {
+          result = {
+            operation:
+              "addition",
+            result:
+              request.payload.a +
+              request.payload.b
+          };
+        }
+
+        if (
+          request.operation === "multiply"
+        ) {
+          result = {
+            operation:
+              "multiplication",
+            result:
+              request.payload.a *
+              request.payload.b
+          };
+        }
+
+        if (
+          request.operation === "subtract"
+        ) {
+          result = {
+            operation:
+              "subtraction",
+            result:
+              request.payload.a -
+              request.payload.b
           };
         }
 
