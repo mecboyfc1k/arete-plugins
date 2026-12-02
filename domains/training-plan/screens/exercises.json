@@ -1,0 +1,85 @@
+
+{
+  "type": "view",
+  "props": {},
+  "children": [
+    {
+      "type": "text",
+      "props": {
+        "text": "EXERCÍCIOS DO TREINO"
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Carregar exercícios",
+        "action": {
+          "type": "plugin.request",
+          "resultKey": "exercises",
+          "payload": {
+            "pluginId": "training",
+            "operation": "getExercises",
+            "payload": {
+              "workoutId": "$params.workoutId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "card",
+      "repeat": {
+        "dataKey": "exercises"
+      },
+      "props": {
+        "title": "$item.name"
+      },
+      "children": [
+        {
+          "type": "text",
+          "props": {
+            "text": "Séries: $item.sets"
+          }
+        },
+        {
+          "type": "text",
+          "props": {
+            "text": "Repetições: $item.reps"
+          }
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Consultar volume do treino",
+        "action": {
+          "type": "plugin.request",
+          "resultKey": "volume",
+          "payload": {
+            "pluginId": "metrics",
+            "operation": "getWorkoutVolume",
+            "payload": {
+              "workoutId": "$params.workoutId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "text": "Volume total: $data.volume.volume kg"
+      }
+    },
+    {
+      "type": "button",
+      "props": {
+        "title": "Voltar aos treinos",
+        "action": {
+          "type": "navigation.back"
+        }
+      }
+    }
+  ]
+}
