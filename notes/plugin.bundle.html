@@ -17,50 +17,160 @@
           request.operation === "getUI"
         ) {
           result = {
-            type: "card",
-            props: {
-              title:
-                "Notas"
-            },
+            type: "view",
+            props: {},
             children: [
               {
                 type: "text",
                 props: {
                   text:
-                    "Seu espaço para anotações está disponível."
+                    "MINHAS NOTAS"
                 }
               },
+
               {
-                type: "button",
+                type: "text",
+                props: {
+                  text:
+                    "Organize seus registros."
+                }
+              },
+
+              {
+                type: "card",
                 props: {
                   title:
-                    "Criar anotação",
-                  action: {
-                    type:
-                      "plugin.request",
-                    payload: {
-                      pluginId:
-                        "notes",
-                      operation:
-                        "create",
-                      payload: {
-                        text:
-                          "Nova anotação"
+                    "Treino"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "Anotar carga utilizada no supino."
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Salvar nota",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "notes",
+                          operation:
+                            "create",
+                          payload: {
+                            category:
+                              "Treino",
+                            text:
+                              "Anotar carga utilizada no supino."
+                          }
+                        }
                       }
                     }
                   }
-                }
+                ]
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Ideias"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "Nova ideia para organização dos treinos."
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Salvar nota",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "notes",
+                          operation:
+                            "create",
+                          payload: {
+                            category:
+                              "Ideias",
+                            text:
+                              "Nova ideia para organização dos treinos."
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+
+              {
+                type: "card",
+                props: {
+                  title:
+                    "Anotações rápidas"
+                },
+                children: [
+                  {
+                    type: "text",
+                    props: {
+                      text:
+                        "Registre algo rapidamente."
+                    }
+                  },
+
+                  {
+                    type: "button",
+                    props: {
+                      title:
+                        "Criar anotação",
+                      action: {
+                        type:
+                          "plugin.request",
+                        payload: {
+                          pluginId:
+                            "notes",
+                          operation:
+                            "create",
+                          payload: {
+                            category:
+                              "Rápida",
+                            text:
+                              "Nova anotação"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             ]
           };
         }
 
         if (
-          request.operation === "create"
+          request.operation ===
+          "create"
         ) {
           result = {
             message:
-              "Anotação criada!",
+              "Nota criada!",
+            category:
+              request.payload.category,
             text:
               request.payload.text
           };
